@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moved to cs.tessler.dev</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+         font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
+         padding: 2rem; text-align: center; }
+  .box { max-width: 34rem; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em;
+         background: rgba(128,128,128,.16); padding: .15em .4em; border-radius: 4px;
+         overflow-wrap: anywhere; }
+  a { color: #c00000; }
+  @media (prefers-color-scheme: dark) { a { color: #ff8a8a; } }
+</style>
+</head>
+<body>
+<div class="box">
+  <p>This course site has moved to <strong>cs.tessler.dev</strong>.</p>
+  <p>Redirecting you to <code id="t">https://cs.tessler.dev/</code>&hellip;</p>
+  <p><a id="l" href="https://cs.tessler.dev/">Continue &rsaquo;</a></p>
+</div>
+<script>
+// Path-preserving redirect for the repo's former GitHub Pages address.
+//
+// This file is load-bearing. Course pages already imported into MyFire carry
+// absolute https://cjtessler.github.io/csci-1003-lessons/... URLs baked into
+// their HTML (interactive iframes, the Fall 2026 schedule embed). Those copies
+// cannot be edited from the repo, so this stub repo holds the old name and
+// forwards every legacy path to the current home. Pages serves 404.html for
+// any unmatched path, which is what makes one file cover every URL.
+(function () {
+  var BASE = '/csci-1003-lessons/';
+  var TO = 'https://cs.tessler.dev/';
+  var p = location.pathname;
+  var rest = p.indexOf(BASE) === 0 ? p.slice(BASE.length) : p.replace(/^\/+/, '');
+  // search and hash matter: the lesson viewer routes on ?course= and #m/.../i/...
+  var target = TO + rest + location.search + location.hash;
+  var el = document.getElementById('t'); if (el) { el.textContent = target; }
+  var a = document.getElementById('l'); if (a) { a.href = target; }
+  // replace() so the dead URL does not land in history/back-button.
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
